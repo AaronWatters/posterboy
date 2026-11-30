@@ -1,6 +1,6 @@
 # posterboy
 
-Post a `3x4` float32 array as raw bytes with libcurl.
+Post raw float32 arrays as bytes with libcurl.
 
 ## Prerequisites
 
@@ -31,6 +31,16 @@ ENDPOINT_URL?shape=3,4&dtype=float32
 The request body is `sizeof(values)` bytes (48 bytes on supported macOS/Linux platforms) containing raw native `float` bytes in row-major `3x4` order.
 
 The payload uses native byte order (matching the Python reference script). Receivers must interpret byte order accordingly.
+
+## Ant simulation sender
+
+Build and run the C port of `ants_array.py`:
+
+```sh
+./ants_array POSTBOX_URL
+```
+
+`ants_array` simulates 1000 ants on a `1000x1000` toroidal grid, updates trail intensities, and posts the full float32 trail array every iteration using the same reusable `array_post(...)` helper.
 
 ## Reusable sender module
 
