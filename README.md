@@ -7,7 +7,7 @@ implemented using
 (https://github.com/AaronWatters/H5Gizmos)</a>
 
 The core implementation provides
-C language functionality `array_post` to post raw float32 arrays as bytes with libcurl.
+C language functionality `array_post` to post raw arrays as bytes with libcurl.
 
 
 ## Prerequisites
@@ -72,7 +72,7 @@ You will see a screen like this:
 
 <img src="start_screen.png" width="500"/>
 
-(3) Use the PostBox endpoint provided to start the `post_array` program:
+(3) <b>In another console window</b> use the PostBox endpoint provided to start the `post_array` program:
 
 ```bash
 $ ./post_array http://127.0.0.1:56604/gizmo/http/MGR_1796137802164_2/postbox
@@ -97,12 +97,15 @@ The request body is `sizeof(values)` bytes (48 bytes on supported macOS/Linux pl
 
 The payload uses native byte order (matching the Python reference script). Receivers must interpret byte order accordingly.
 
+The `zoom_postbox.py` front end supports grayscale arrays of shape `height,width`, color arrays of shape `height,width,3` for RGB colors, and
+color arrays of shape `height,width,4` for RGBA color arrays with alpha channel.
+
 ## Ant simulation sender
 
 The `ants_array` example program runs a simple "random walk" simulation and sends
 the array representing the walks to the POST end point repeatedly.  It has the usage:
 
-```sh
+```bash
 ./ants_array POSTBOX_URL
 ```
 
@@ -116,7 +119,7 @@ as described for `post_array`:
 
 (2) Use a web browser to open the URL provided.
 
-(3) Use the PostBox endpoint provided to start the `ants_array` program:
+(3) <b>In another console window</b> use the PostBox endpoint provided to start the `ants_array` program:
 
 ```bash
 $ ./ants_array http://127.0.0.1:56667/gizmo/http/MGR_1796138877495_2/postbox
