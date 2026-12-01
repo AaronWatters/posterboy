@@ -129,6 +129,9 @@ The web browser visualization shows ants crawling across a surface leaving trail
 
 <img src="ants.png" width="500"/>
 
+The `zoom_postbox.py` front end supports zooming into the array visualization
+and panning within the zoomed view.
+
 Note that all of the URLs listed above will be different in different
 runs of the `zoom_postbox.py` script.
 
