@@ -1,6 +1,14 @@
 # posterboy
 
-Post raw float32 arrays as bytes with libcurl.
+This repository provides C routines designed to send array data
+from a compiled executable to an array visualization front end
+implemented using 
+<a href="https://github.com/AaronWatters/H5Gizmos">the H5Gizmos framework
+(https://github.com/AaronWatters/H5Gizmos)</a>
+
+The core implementation provides
+C language functionality `array_post` to post raw float32 arrays as bytes with libcurl.
+
 
 ## Prerequisites
 
@@ -9,6 +17,20 @@ Post raw float32 arrays as bytes with libcurl.
 - `pkg-config`
 - `libcurl`
 - Python 3 (for `make test`)
+- H5Gizmos installed in the Python environment to run the front end.
+
+The repository includes:
+
+- `src/`: The C language source implementation and example programs.
+- `src/array_post.c`, `src/array_post.h`: The `array_post` implementation source.
+- `src/post_array.c`: A very simple example program that sends one array and exits.
+- `src/ants_array.c`: A less trivial example program that repeatedly sends arrays periodically.
+- `zoom_postbox.py`: A python script implementing an array visualization front end. The script
+implements a POST endpoint. The post endpoint accepts requests providing the array to visualize.
+- `reference/`: Python implementations of the example programs for reference.
+
+The `array_post` implementation requires a POST endpoint URL string which in this usage
+is provided by the visualization front end.
 
 ## Build
 
@@ -16,11 +38,54 @@ Post raw float32 arrays as bytes with libcurl.
 make
 ```
 
-## Run
+## Install `H5Gizmos`
+
+To run the front end script `zoom_postbox.py` install `H5Gizmos` in the python environment
+
+```sh
+python -m pip install h5gizmos
+```
+
+## Running the `post_array` example prograsm
+
+The `post_array` program sends a single array once to the post end point.  It has the following usage:
 
 ```sh
 ./post_array ENDPOINT_URL
 ```
+
+To use the `zoom_postbox.py` to recieve and visualize the array sent by `post_array`:
+
+(1) Start the `zoom_postbox.py` front end:
+
+```bash
+$ python zoom_postbox.py 
+
+Open gizmo using link (control-click / open link)
+
+<a href="http://127.0.0.1:56604/gizmo/http/MGR_1796137802164_2/index.html" target="_blank">Click to open</a> <br> 
+ GIZMO_LINK: http://127.0.0.1:56604/gizmo/http/MGR_1796137802164_2/index.html 
+```
+
+(2) Use a web browser to open the URL provided (which will be different than the above and in each run).
+You will see a screen like this:
+
+<img src="start_screen.png" width="500"/>
+
+(3) Use the PostBox endpoint provided to start the `post_array` program:
+
+```bash
+$ ./post_array http://127.0.0.1:56604/gizmo/http/MGR_1796137802164_2/postbox
+OK
+HTTP status: 200
+$
+```
+
+The browser front end now displays the array sent by `post_array`:
+
+<img src="small_array.png" width="500"/>
+
+## Technical discussion
 
 `post_array` sends 12 contiguous `float` values (`0` through `11`) to:
 
@@ -34,7 +99,8 @@ The payload uses native byte order (matching the Python reference script). Recei
 
 ## Ant simulation sender
 
-Build and run the C port of `ants_array.py`:
+The `ants_array` example program runs a simple "random walk" simulation and sends
+the array representing the walks to the POST end point repeatedly.  It has the usage:
 
 ```sh
 ./ants_array POSTBOX_URL
@@ -42,9 +108,28 @@ Build and run the C port of `ants_array.py`:
 
 `ants_array` simulates 1000 ants on a `1000x1000` toroidal grid, updates trail intensities, and posts the full float32 trail array every iteration using the same reusable `array_post(...)` helper.
 
+To use the `zoom_postbox.py` to recieve and visualize the arrays sent by `ants_array` follow the sequence
+as described for `post_array`:
+
+
+(1) Start the `zoom_postbox.py` front end.
+
+(2) Use a web browser to open the URL provided.
+
+(3) Use the PostBox endpoint provided to start the `ants_array` program:
+
+```bash
+$ ./ants_array http://127.0.0.1:56667/gizmo/http/MGR_1796138877495_2/postbox
+```
+
+The web browser visualization shows ants crawling across a surface leaving trails that fade:
+
+<img src="ants.png" width="500"/>
+
 ## Reusable sender module
 
-`src/array_post.c` and `src/array_post.h` provide a synchronous `array_post(...)` helper for reuse.
+The
+`src/array_post.c` and `src/array_post.h` source files provide a synchronous `array_post(...)` helper for reuse.
 
 Intended periodic loop structure:
 
@@ -57,6 +142,10 @@ while running:
 curl_easy_cleanup(curl)
 curl_global_cleanup()
 ```
+
+## Adding `array_post` to another build
+
+
 
 ## Test
 
