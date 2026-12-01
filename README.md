@@ -46,7 +46,7 @@ To run the front end script `zoom_postbox.py` install `H5Gizmos` in the python e
 python -m pip install h5gizmos
 ```
 
-## Running the `post_array` example prograsm
+## Running the `post_array` example program
 
 The `post_array` program sends a single array once to the post end point.  It has the following usage:
 
@@ -54,7 +54,7 @@ The `post_array` program sends a single array once to the post end point.  It ha
 ./post_array ENDPOINT_URL
 ```
 
-To use the `zoom_postbox.py` to recieve and visualize the array sent by `post_array`:
+To use the `zoom_postbox.py` to receive and visualize the array sent by `post_array`:
 
 (1) Start the `zoom_postbox.py` front end:
 
@@ -111,7 +111,7 @@ the array representing the walks to the POST end point repeatedly.  It has the u
 
 `ants_array` simulates 1000 ants on a `1000x1000` toroidal grid, updates trail intensities, and posts the full float32 trail array every iteration using the same reusable `array_post(...)` helper.
 
-To use the `zoom_postbox.py` to recieve and visualize the arrays sent by `ants_array` follow the sequence
+To use the `zoom_postbox.py` to receive and visualize the arrays sent by `ants_array` follow the sequence
 as described for `post_array`:
 
 
@@ -160,7 +160,7 @@ curl_global_cleanup()
 4. In your runtime loop, initialize curl once, call `array_post(...)` for each payload, then clean up curl on exit.
 
 The program that uses `array_post` must have some mechanism for
-recieving the POST endpoint string to use in the function call --
+receiving the POST endpoint string to use in the function call --
 via a command line argument or an environment variable or some other
 mechanism.
 
