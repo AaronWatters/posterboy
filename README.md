@@ -126,6 +126,9 @@ The web browser visualization shows ants crawling across a surface leaving trail
 
 <img src="ants.png" width="500"/>
 
+Note that all of the URLs listed above will be different in different
+runs of the `zoom_postbox.py` script.
+
 ## Reusable sender module
 
 The
@@ -145,6 +148,15 @@ curl_global_cleanup()
 
 ## Adding `array_post` to another build
 
+1. Add `src/array_post.c` to your build and include `src/array_post.h` at the call site.
+2. Compile `array_post.c` with libcurl headers (for example, `pkg-config --cflags libcurl`).
+3. Link your final binary with libcurl (for example, `pkg-config --libs libcurl`).
+4. In your runtime loop, initialize curl once, call `array_post(...)` for each payload, then clean up curl on exit.
+
+The program that uses `array_post` must have some mechanism for
+recieving the POST endpoint string to use in the function call --
+via a command line argument or an environment variable or some other
+mechanism.
 
 
 ## Test
